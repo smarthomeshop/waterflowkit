@@ -8,7 +8,7 @@
       "chipFamily": "ESP32",
       "ota": {
         "path": "waterflowkit-v1-wifi/waterflowkit-esp32.ota.bin",
-        "md5": "39440bb3bbed6d46af7962acac9b175a"
+        "md5": "803a7acd686a9ca40d0cf05b40f4a5e8"
       },
       "parts": [
         {
