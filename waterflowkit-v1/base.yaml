@@ -6,10 +6,11 @@ substitutions:
   # Product identification
   device_name: waterflowkit
   friendly_name: WaterFlowKit
-  software_version: "1.14"
+  software_version: "1.15"
   hardware_version: "V1"
   
   # OTA manifest URLs
+  firmware_manifest_url: "https://smarthomeshop.github.io/waterflowkit/waterflowkit-v1-wifi-manifest.json"
   wifi_manifest_url: "https://smarthomeshop.github.io/waterflowkit/waterflowkit-v1-wifi-manifest.json"
   wifi_cloud_manifest_url: "https://smarthomeshop.github.io/waterflowkit/waterflowkit-v1-wifi-cloud-manifest.json"
   
@@ -62,7 +63,7 @@ update:
   - platform: http_request
     name: "${friendly_name} Firmware"
     id: firmware_update
-    source: ${wifi_manifest_url}
+    source: ${firmware_manifest_url}
 
 script:
   - id: sync_selected_firmware_source
@@ -85,7 +86,8 @@ select:
     icon: "mdi:network"
     entity_category: config
     optimistic: true
-    restore_value: true
+    # Never resume a previous choice on a different installed variant.
+    restore_value: false
     options:
       - "WiFi (local)"
       - "WiFi + SmartHomeShop App (cloud)"
@@ -275,6 +277,7 @@ light:
 
 # === I2C Bus ===
 i2c:
+  id: i2c_bus
   sda: GPIO21
   scl: GPIO22
 

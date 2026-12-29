@@ -6,10 +6,11 @@ substitutions:
   # Product identification
   device_name: waterflowkit
   friendly_name: WaterFlowKit
-  software_version: "2.15.0"
+  software_version: "2.15.1"
   hardware_version: "V2"
   
   # OTA manifest URLs (for firmware selector)
+  firmware_manifest_url: "https://smarthomeshop.github.io/waterflowkit/waterflowkit-v2-wifi-manifest.json"
   wifi_manifest_url: "https://smarthomeshop.github.io/waterflowkit/waterflowkit-v2-wifi-manifest.json"
   ethernet_manifest_url: "https://smarthomeshop.github.io/waterflowkit/waterflowkit-v2-ethernet-manifest.json"
   wifi_cloud_manifest_url: "https://smarthomeshop.github.io/waterflowkit/waterflowkit-v2-wifi-cloud-manifest.json"
@@ -67,7 +68,7 @@ update:
   - platform: http_request
     name: "${friendly_name} Firmware"
     id: firmware_update
-    source: ${wifi_manifest_url}
+    source: ${firmware_manifest_url}
 
 script:
   - id: sync_selected_firmware_source
@@ -96,7 +97,8 @@ select:
     icon: "mdi:network"
     entity_category: config
     optimistic: true
-    restore_value: true
+    # Never resume a previous choice on a different installed variant.
+    restore_value: false
     options:
       - "WiFi (local)"
       - "Ethernet (local)"

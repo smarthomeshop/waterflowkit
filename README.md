@@ -66,12 +66,24 @@ We publish firmware for two hardware revisions. Each customer-facing variant has
 
 1. Connect power and wire the flow sensors.
 2. Flash the desired firmware with the web flasher or ESPHome CLI.
-3. If WiFi is not configured yet, connect to the fallback hotspot.
+3. Follow the [WiFi setup instructions](#wifi-setup) for your version.
 4. Use Improv BLE or Improv Serial where supported.
 5. Select the flow sensor type in Home Assistant and calibrate if needed.
 
 Web flasher: https://smarthomeshop.io/firmware
 Quick start guide: https://smarthomeshop.io/quick-start-waterflowkit
+
+## WiFi Setup
+
+On WaterFlowKit V1 from 1.15 and V2 from 2.15.1, the WiFi firmware offers a
+five-minute setup window when the device has no saved WiFi network. This includes first use and a factory reset.
+Use Improv over Bluetooth or USB. You can also use the temporary open `waterflowkit` setup network
+in a trusted location. Stay close to your device and complete setup immediately.
+The setup network closes when WiFi connects or the five minutes expire. If setup timed out before you saved a network,
+power-cycle the device to try again. A router outage will not reopen the setup network after WiFi is configured.
+To change a saved network without a factory reset, use Improv Serial over USB.
+
+The firmware selector now starts on the installed variant. Select another variant explicitly to switch.
 
 ## Version History
 

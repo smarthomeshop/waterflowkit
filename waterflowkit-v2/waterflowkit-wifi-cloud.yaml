@@ -3,6 +3,7 @@
 
 substitutions:
   default_network: "WiFi + SmartHomeShop App (cloud)"
+  firmware_manifest_url: "https://smarthomeshop.github.io/waterflowkit/waterflowkit-v2-wifi-cloud-manifest.json"
   # SmartHomeShop setup portal package
   setup_product_name: "WaterFlowKit"
   setup_product_variant: "V2 WiFi + SmartHomeShop App"

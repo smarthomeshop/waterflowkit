@@ -4,6 +4,7 @@
 
 substitutions:
   default_network: "Ethernet (local)"
+  firmware_manifest_url: "https://smarthomeshop.github.io/waterflowkit/waterflowkit-v2-ethernet-manifest.json"
 
 packages:
   base: !include base.yaml

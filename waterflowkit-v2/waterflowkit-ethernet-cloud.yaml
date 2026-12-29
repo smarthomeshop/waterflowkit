@@ -3,6 +3,7 @@
 
 substitutions:
   default_network: "Ethernet + SmartHomeShop App (cloud)"
+  firmware_manifest_url: "https://smarthomeshop.github.io/waterflowkit/waterflowkit-v2-ethernet-cloud-manifest.json"
 
 packages:
   base: !include base.yaml
