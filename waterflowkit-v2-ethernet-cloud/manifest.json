@@ -2,7 +2,7 @@
   "chipFamily": "ESP32-C6",
   "ota": {
     "path": "waterflowkit-esp32c6.ota.bin",
-    "md5": "e9cf7b61bb6e5605c794d237f12175a3"
+    "md5": "71f3a492287301ccfa012ab5e96caa9e"
   },
   "parts": [
     {
