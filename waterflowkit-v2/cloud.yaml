@@ -450,11 +450,6 @@ script:
             lambda: "return id(wifi_ip_address).has_state() || id(ethernet_ip_address).has_state();"
           timeout: 30s
 
-      - logger.log:
-          level: INFO
-          format: "Registering device with MAC: %s"
-          args: ["id(wifi_mac_address).state.c_str()"]
-
       - http_request.post:
           url: "${cloud_api_url}/api/${cloud_api_version}/devices/register"
           request_headers:
@@ -482,7 +477,6 @@ script:
                   id(cloud_is_registering) = false;
 
                   if (response->status_code == 200 || response->status_code == 201) {
-                    ESP_LOGD("cloud", "Response body: %s", body.c_str());
                     
                     json::parse_json(body, [](JsonObject root) -> bool {
                       if (root["device_id"].is<const char*>() && root["token"].is<const char*>()) {
@@ -490,7 +484,7 @@ script:
                         id(cloud_device_token) = root["token"].as<std::string>();
                         id(cloud_is_registered) = true;
                         id(cloud_sync_failures) = 0;
-                        ESP_LOGI("cloud", "Registration successful! Device ID: %s", id(cloud_device_id).c_str());
+                        ESP_LOGI("cloud", "Registration successful");
                         return true;
                       }
                       ESP_LOGW("cloud", "Invalid response format");

@@ -135,3 +135,9 @@ PRs and issues are welcome. Please keep changes modular and follow ESPHome best 
 This project is released under the CC BY-NC 4.0 license.
 
 ![WaterFlowKit](images/waterflowkit-whatsinthebox-shop.png)
+
+### WaterFlowKit V2 USB self-test
+
+Use ESPHome 2026.12.3 or later. For the installer self-test, keep the CP2102 console on UART0 at 115200 baud with a transmit buffer of at least 448 bytes. Keep the logger's build and initial levels at INFO or more verbose, including the `shs_test` tag if you override it. The V2 default transmit buffer is 512 bytes. Incompatible custom console settings disable the self-test reader and leave the existing Improv configuration in charge. If you set `logger: {baud_rate: 0}` on a Wi-Fi profile, also set `improv_serial: !remove` in your own configuration, as ESPHome requires a serial console for Improv Serial. BLE and the setup portal remain available.
+
+Run actual water through the connected flow sensors during the test. Before the first total publication, the pulse counter starts at zero. A positive first publication can include pulses since boot. A passing result means pulses were observed and the configured internal total agrees with the calculation. Check the selected flow sensor, actual volume calibration and external NTC readings separately with physical references.

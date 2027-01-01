@@ -8,6 +8,12 @@ This changelog starts on 2026-04-01. Earlier firmware versions existed before th
 
 - Add customer-facing firmware notes here before merging a PR.
 
+## [WaterFlowKit V2 2.16.1] - 2027-01-01
+
+- Keep Cloud registration responses and credentials out of device logs.
+- Let a USB self-test started during boot detect the first real flow pulses. The test verifies the internal conversion. Check the sensor type, physical calibration and external temperature probes separately.
+- Keep delayed Improv data separate from self-test commands. Custom logger settings can disable USB self-test without changing the existing update path.
+
 ## [WaterFlowKit V2 2.16.0] - 2027-01-01
 
 - Includes the USB self-test in both the web installer and OTA firmware. The SmartHomeShop installer requests one test after flashing. You can run it again over USB without reinstalling. Normal restarts and OTA updates do not start a test.

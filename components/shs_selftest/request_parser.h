@@ -1,16 +1,23 @@
 #pragma once
 #include <cstddef>
+#include <cmath>
 #include <cstdint>
 #include <cstring>
 
 namespace esphome::shs_selftest {
+// The ESPHome pulse counter starts at zero before its first publication.
+inline bool observed_flow_pulses(float before, float current) {
+  return std::isfinite(current) && current > 0 &&
+         (std::isnan(before) || (std::isfinite(before) && before >= 0 && current > before));
+}
 // Never interpret text inside an Improv frame (including a Wi-Fi credential)
 // as a test request. No allocation, no echo of host data or stored credentials.
 class RequestParser {
  public:
   template<class Start, class Forward>
   void feed(uint8_t b, uint32_t now, Start start, Forward forward) {
-    if (mode_ != IDLE && uint32_t(now - last_ms_) > 1000) reset_();
+    // A delayed binary payload must never be treated as a console line.
+    if (mode_ != IDLE && mode_ != FRAME && uint32_t(now - last_ms_) > 1000) reset_();
     last_ms_ = now;
     if (mode_ == IDLE) {
       if (b == 'I') mode_ = FRAME;

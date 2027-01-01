@@ -1,3 +1,6 @@
+esphome:
+  min_version: 2026.12.3
+
 external_components:
   - source:
       type: local
@@ -63,14 +66,14 @@ script:
           for (int i = 0; i < 4; ++i) {
             const float before = id(shs_flow_start)[i];
             const float raw = totals[i]->get_raw_state();
-            const bool pulse = std::isfinite(before) && std::isfinite(raw) && raw > before;
+            const bool pulse = esphome::shs_selftest::observed_flow_pulses(before, raw);
             const float expected = (raw * factors[i]) * offsets[i];
             const bool calibrated = std::isfinite(expected) && factors[i] > 0 && offsets[i] > 0 &&
                                     std::fabs(totals[i]->state - expected) <= 0.0001f;
             failed |= pulse && !calibrated;
             ESP_LOGI("shs_test", R"(SHS_TEST/1 {"type":"test","id":"f%d","status":"%s","detail":"%s"})", i + 1,
                      !pulse ? "skip" : calibrated ? "pass" : "fail",
-                     !pulse ? "No observed count increase" : calibrated ? "Natural pulses and calibrated total observed" : "Calibrated total mismatch");
+                     !pulse ? "No observed count increase" : calibrated ? "Pulses received; internal total agrees" : "Internal total mismatch");
           }
           ESP_LOGI("shs_test", R"(SHS_TEST/1 {"type":"test","id":"ntc","status":"skip","detail":"Requires known external temperature stimulus"})");
           ESP_LOGI("shs_test", R"(SHS_TEST/1 {"type":"result","status":"%s"})", failed ? "fail" : "pass");
