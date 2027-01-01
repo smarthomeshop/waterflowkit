@@ -1,6 +1,6 @@
 {
   "name": "WaterFlowKit V2 Ethernet + SmartHomeShop App (cloud)",
-  "version": "2.16.0",
+  "version": "2.16.1",
   "home_assistant_domain": "esphome",
   "new_install_skip_erase": false,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32-C6",
       "ota": {
         "path": "waterflowkit-v2-ethernet-cloud/waterflowkit-esp32c6.ota.bin",
-        "md5": "ca957cc536b869e4687afff6a13eba02"
+        "md5": "446a7197ed07616a55b76ffba3c977bf"
       },
       "parts": [
         {
