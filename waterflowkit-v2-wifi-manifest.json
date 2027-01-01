@@ -1,6 +1,6 @@
 {
   "name": "WaterFlowKit V2 WiFi",
-  "version": "2.15.1",
+  "version": "2.16.0",
   "home_assistant_domain": "esphome",
   "new_install_skip_erase": false,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32-C6",
       "ota": {
         "path": "waterflowkit-v2-wifi/waterflowkit-esp32c6.ota.bin",
-        "md5": "84c3d3f92dfae100a8ecb5df296f0c25"
+        "md5": "fd0ee326f7ead0179287970bf253b712"
       },
       "parts": [
         {

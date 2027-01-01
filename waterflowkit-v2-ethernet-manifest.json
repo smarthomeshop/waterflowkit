@@ -1,6 +1,6 @@
 {
   "name": "WaterFlowKit V2 Ethernet",
-  "version": "2.15.1",
+  "version": "2.16.0",
   "home_assistant_domain": "esphome",
   "new_install_skip_erase": false,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32-C6",
       "ota": {
         "path": "waterflowkit-v2-ethernet/waterflowkit-esp32c6.ota.bin",
-        "md5": "e385b59fc9279f9b5a9eef8fc4b143d8"
+        "md5": "c0de644b6c62c706e727ae24ae0c13b7"
       },
       "parts": [
         {
