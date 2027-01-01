@@ -8,6 +8,11 @@ This changelog starts on 2026-04-01. Earlier firmware versions existed before th
 
 - Add customer-facing firmware notes here before merging a PR.
 
+## [WaterFlowKit V2 2.16.0] - 2027-01-01
+
+- Includes the USB self-test in both the web installer and OTA firmware. The SmartHomeShop installer requests one test after flashing. You can run it again over USB without reinstalling. Normal restarts and OTA updates do not start a test.
+- Checks for fresh temperature and humidity readings. Checks each of the four flow inputs for real pulses and verifies the calibrated totals. Run water through each connected sensor during the test. Inactive inputs are skipped. Check the external temperature probe separately against a reference thermometer.
+
 ## [WaterFlowKit V1 1.15] - 2026-12-29
 
 - Set up a new or factory-reset device over Bluetooth, USB or the temporary open Wi-Fi network. The setup network closes after five minutes or when Wi-Fi connects. Use it only in a trusted location. A Wi-Fi outage no longer opens a hotspot on a configured device.

@@ -3,10 +3,12 @@
 # ESP32-C6 with W5500 SPI Ethernet
 
 substitutions:
+  shs_selftest_profile: waterflowkit-v2-ethernet
   default_network: "Ethernet (local)"
   firmware_manifest_url: "https://smarthomeshop.github.io/waterflowkit/waterflowkit-v2-ethernet-manifest.json"
 
 packages:
+  selftest: !include ../packages/selftest.yaml
   base: !include base.yaml
   eth: !include eth.yaml
   diagnostics: !include diagnostics.yaml

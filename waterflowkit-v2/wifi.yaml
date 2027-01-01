@@ -85,3 +85,11 @@ text_sensor:
   - platform: template
     id: ethernet_ip_address
     internal: true
+
+esp32:
+  framework:
+    advanced:
+      assertion_level: SILENT
+
+logger:
+  level: INFO

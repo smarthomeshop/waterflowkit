@@ -2,10 +2,12 @@
 # Main entry point for Ethernet firmware with cloud sync enabled
 
 substitutions:
+  shs_selftest_profile: waterflowkit-v2-ethernet-cloud
   default_network: "Ethernet + SmartHomeShop App (cloud)"
   firmware_manifest_url: "https://smarthomeshop.github.io/waterflowkit/waterflowkit-v2-ethernet-cloud-manifest.json"
 
 packages:
+  selftest: !include ../packages/selftest.yaml
   base: !include base.yaml
   eth: !include eth.yaml
   cloud: !include cloud.yaml

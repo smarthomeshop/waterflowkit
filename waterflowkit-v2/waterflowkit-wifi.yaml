@@ -3,6 +3,7 @@
 # ESP32-C6 with built-in WiFi
 
 substitutions:
+  shs_selftest_profile: waterflowkit-v2-wifi
   default_network: "WiFi (local)"
   firmware_manifest_url: "https://smarthomeshop.github.io/waterflowkit/waterflowkit-v2-wifi-manifest.json"
   # SmartHomeShop setup portal package
@@ -21,6 +22,7 @@ substitutions:
   setup_default_firmware_option: ${default_network}
 
 packages:
+  selftest: !include ../packages/selftest.yaml
   base: !include base.yaml
   wifi: !include wifi.yaml
   diagnostics: !include diagnostics.yaml

@@ -1,0 +1,76 @@
+external_components:
+  - source:
+      type: local
+      path: ../components
+    components: [shs_selftest]
+
+shs_selftest:
+  id: selftest_console
+  on_request:
+    - if:
+        condition:
+          not:
+            script.is_running: shs_run_selftest
+        then:
+          - script.execute: shs_run_selftest
+
+globals:
+  - id: shs_flow_start
+    type: float[4]
+    restore_value: false
+    initial_value: '{NAN, NAN, NAN, NAN}'
+  - id: shs_hdc_samples
+    type: uint8_t
+    restore_value: false
+    initial_value: '0'
+
+sensor:
+  - id: !extend sensor_hdc1080
+    temperature:
+      on_raw_value:
+        - lambda: if (std::isfinite(x)) id(shs_hdc_samples) |= 1;
+    humidity:
+      on_raw_value:
+        - lambda: if (std::isfinite(x)) id(shs_hdc_samples) |= 2;
+
+script:
+  - id: shs_run_selftest
+    mode: single
+    then:
+      - lambda: |-
+          id(shs_hdc_samples) = 0;
+          id(shs_flow_start)[0] = id(sensor_pulse_meter_total1).get_raw_state();
+          id(shs_flow_start)[1] = id(sensor_pulse_meter_total2).get_raw_state();
+          id(shs_flow_start)[2] = id(sensor_pulse_meter_total3).get_raw_state();
+          id(shs_flow_start)[3] = id(sensor_pulse_meter_total4).get_raw_state();
+          ESP_LOGI("shs_test", R"(SHS_TEST/1 {"type":"begin","profile":"${shs_selftest_profile}","timeout":25,"tests":[{"id":"firmware","label":"USB"},{"id":"temperature","label":"Temperature"},{"id":"humidity","label":"Humidity"},{"id":"f1","label":"Flow 1"},{"id":"f2","label":"Flow 2"},{"id":"f3","label":"Flow 3"},{"id":"f4","label":"Flow 4"},{"id":"ntc","label":"NTC"}]})");
+          ESP_LOGI("shs_test", R"(SHS_TEST/1 {"type":"test","id":"firmware","status":"pass","detail":"Firmware responded over USB serial"})");
+      - component.update: sensor_hdc1080
+      - delay: 12s
+      - lambda: |-
+          const uint8_t samples = id(shs_hdc_samples);
+          ESP_LOGI("shs_test", R"(SHS_TEST/1 {"type":"test","id":"temperature","status":"%s","detail":"%s"})",
+                   samples & 1 ? "pass" : "fail", samples & 1 ? "Fresh measurement" : "No fresh measurement");
+          ESP_LOGI("shs_test", R"(SHS_TEST/1 {"type":"test","id":"humidity","status":"%s","detail":"%s"})",
+                   samples & 2 ? "pass" : "fail", samples & 2 ? "Fresh measurement" : "No fresh measurement");
+          const sensor::Sensor *totals[] = {id(sensor_pulse_meter_total1), id(sensor_pulse_meter_total2),
+                                           id(sensor_pulse_meter_total3), id(sensor_pulse_meter_total4)};
+          const float factors[] = {id(flow1_calibration_factor), id(flow2_calibration_factor),
+                                   id(flow3_calibration_factor), id(flow4_calibration_factor)};
+          const float offsets[] = {id(flow1_calibration_offset), id(flow2_calibration_offset),
+                                   id(flow3_calibration_offset), id(flow4_calibration_offset)};
+          bool failed = samples != 3;
+          for (int i = 0; i < 4; ++i) {
+            const float before = id(shs_flow_start)[i];
+            const float raw = totals[i]->get_raw_state();
+            const bool pulse = std::isfinite(before) && std::isfinite(raw) && raw > before;
+            const float expected = (raw * factors[i]) * offsets[i];
+            const bool calibrated = std::isfinite(expected) && factors[i] > 0 && offsets[i] > 0 &&
+                                    std::fabs(totals[i]->state - expected) <= 0.0001f;
+            failed |= pulse && !calibrated;
+            ESP_LOGI("shs_test", R"(SHS_TEST/1 {"type":"test","id":"f%d","status":"%s","detail":"%s"})", i + 1,
+                     !pulse ? "skip" : calibrated ? "pass" : "fail",
+                     !pulse ? "No observed count increase" : calibrated ? "Natural pulses and calibrated total observed" : "Calibrated total mismatch");
+          }
+          ESP_LOGI("shs_test", R"(SHS_TEST/1 {"type":"test","id":"ntc","status":"skip","detail":"Requires known external temperature stimulus"})");
+          ESP_LOGI("shs_test", R"(SHS_TEST/1 {"type":"result","status":"%s"})", failed ? "fail" : "pass");
